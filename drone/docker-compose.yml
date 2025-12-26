@@ -1,0 +1,34 @@
+version: '3'
+services:
+  drone-server:
+    restart: always
+    image: drone/drone:2
+    ports:
+      - "9999:80"
+    volumes:
+      - ./:/var/lib/drone/
+      - ./data:/data/
+    environment:
+      - DRONE_GITEA_SERVER=http://129.28.44.109:3001/ # Gitea访问地址
+      - DRONE_GITEA_CLIENT_ID=ef626d8d-e975-4bf2-80ce-8250a67a8aa2 # 应用ID,下一步会获取
+      - DRONE_GITEA_CLIENT_SECRET=gto_wzxsljiwiazrqxepuv7zqt6s3axop5h2sdnx6ityncpsrftxgxnq # 应用密钥,下一步会获取
+      - DRONE_SERVER_HOST=129.28.44.109:9999
+      - DRONE_SERVER_PROTO=http # 支持http, https
+      - DRONE_RPC_SECRET=048f09eaaf41be6c8997ade58b6306f94767bb26 # 通信密钥,下一步会获取
+      - DRONE_GIT_ALWAYS_AUTH=true
+      - DRONE_GIT_USERNAME=root # git用户名
+      - DRONE_GIT_PASSWORD=456789asd # git密码
+      - DRONE_USER_CREATE=username:root,admin:true # 管理员用户名,开启管理员账户
+  drone-runner-docker:
+    restart: always
+    image: drone/drone-runner-docker:1
+    ports:
+      - "10000:3000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - DRONE_RPC_PROTO=http # 支持http, https
+      - DRONE_RPC_HOST=drone-server
+      - DRONE_RPC_SECRET=048f09eaaf41be6c8997ade58b6306f94767bb26 # 通信密钥,下一步会获取
+      - DRONE_RUNNER_NAME=drone-runner-docker
+      - DRONE_RUNNER_CAPACITY=2
