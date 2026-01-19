@@ -10,11 +10,11 @@ services:
       - ./data:/data/
     environment:
       - DRONE_GITEA_SERVER=http://43.134.40.35:3001/ # Gitea访问地址
-      - DRONE_GITEA_CLIENT_ID=ef626d8d-e975-4bf2-80ce-8250a67a8aa2 # 应用ID,下一步会获取
-      - DRONE_GITEA_CLIENT_SECRET=gto_wzxsljiwiazrqxepuv7zqt6s3axop5h2sdnx6ityncpsrftxgxnq # 应用密钥,下一步会获取
+      - DRONE_GITEA_CLIENT_ID=0828d35e-8e94-46ba-9109-596bf5060397 # 应用ID,下一步会获取
+      - DRONE_GITEA_CLIENT_SECRET=gto_ek2ndan7wbrguwogm5xxpnyzbsryoy3ixgmbd4hqilrdhoji3jha # 应用密钥,下一步会获取
       - DRONE_SERVER_HOST=43.134.40.35:9999
       - DRONE_SERVER_PROTO=http # 支持http, https
-      - DRONE_RPC_SECRET=048f09eaaf41be6c8997ade58b6306f94767bb26 # 通信密钥,下一步会获取
+      - DRONE_RPC_SECRET=13de2a65f0154ce16979af25d32dcc241bd59096 # 通信密钥,下一步会获取
       - DRONE_GIT_ALWAYS_AUTH=true
       - DRONE_GIT_USERNAME=root # git用户名
       - DRONE_GIT_PASSWORD=456789asd # git密码
@@ -29,6 +29,6 @@ services:
     environment:
       - DRONE_RPC_PROTO=http # 支持http, https
       - DRONE_RPC_HOST=drone-server
-      - DRONE_RPC_SECRET=048f09eaaf41be6c8997ade58b6306f94767bb26 # 通信密钥,下一步会获取
+      - DRONE_RPC_SECRET=13de2a65f0154ce16979af25d32dcc241bd59096 # 通信密钥,下一步会获取
       - DRONE_RUNNER_NAME=drone-runner-docker
       - DRONE_RUNNER_CAPACITY=2
